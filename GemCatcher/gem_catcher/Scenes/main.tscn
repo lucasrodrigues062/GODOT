@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://csckht05oal3g"]
+
+[ext_resource type="Texture2D" uid="uid://t0me3kg3w8qo" path="res://assets/GameBg.png" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://ci7cyx2npatq5" path="res://Scenes/paddle/paddle.tscn" id="2_bo1nx"]
+
+[node name="Main" type="Node2D"]
+
+[node name="BackGround" type="Sprite2D" parent="."]
+position = Vector2(575, 319)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_jjgbg")
+
+[node name="Paddle" parent="." instance=ExtResource("2_bo1nx")]
+position = Vector2(575, 615)

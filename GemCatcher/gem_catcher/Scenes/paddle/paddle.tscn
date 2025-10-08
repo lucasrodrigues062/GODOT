@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ci7cyx2npatq5"]
+
+[ext_resource type="Texture2D" uid="uid://ddn3hf20v21fe" path="res://assets/paddleBlu.png" id="1_lp5es"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gsum3"]
+radius = 12.0
+height = 105.0
+
+[node name="Paddle" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lp5es")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_gsum3")
