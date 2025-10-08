@@ -1,0 +1,24 @@
+# Godot-specific files
+.godot/
+*.import
+*.scn.orig
+*.tscn.orig
+*.escn
+export_presets.cfg
+build/
+bin/
+.nomedia
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editor-specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+temp/
