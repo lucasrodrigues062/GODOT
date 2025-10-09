@@ -17,3 +17,7 @@ func _process(delta: float) -> void:
 		get_viewport_rect().position.x,
 		get_viewport_rect().end.x
 	)
+
+
+func _on_area_entered(area: Area2D) -> void:
+	pass # Replace with function body.

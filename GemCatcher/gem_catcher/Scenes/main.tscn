@@ -1,10 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://csckht05oal3g"]
+[gd_scene load_steps=5 format=3 uid="uid://csckht05oal3g"]
 
 [ext_resource type="Texture2D" uid="uid://t0me3kg3w8qo" path="res://assets/GameBg.png" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://1w3g0wnmogm1" path="res://Scenes/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://ci7cyx2npatq5" path="res://Scenes/paddle/paddle.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://b0og0bvu8ccv" path="res://Scenes/gem.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node2D"]
+script = ExtResource("1_jjvhh")
 
 [node name="BackGround" type="Sprite2D" parent="."]
 position = Vector2(575, 319)
@@ -16,3 +18,6 @@ position = Vector2(575, 615)
 
 [node name="Gem" parent="." instance=ExtResource("3_8gbba")]
 position = Vector2(663, 95)
+
+[connection signal="area_entered" from="Paddle" to="." method="_on_paddle_area_entered"]
+[connection signal="gem_off_screen" from="Gem" to="." method="_on_gem_off_screen"]
