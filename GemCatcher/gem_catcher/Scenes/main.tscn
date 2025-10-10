@@ -29,5 +29,22 @@ autoplay = true
 [node name="ScoreSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_kry3j")
 
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 41.0
+offset_top = 30.0
+offset_right = 81.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.9715865, 0.00035790025, 0.88161844, 1)
+theme_override_colors/font_shadow_color = Color(0.9588141, 0.9320106, 0.9886655, 1)
+theme_override_colors/font_outline_color = Color(0.7237883, 0.99554867, 0.4285775, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 48
+text = "000"
+metadata/_edit_use_anchors_ = true
+
 [connection signal="area_entered" from="Paddle" to="." method="_on_paddle_area_entered"]
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_timer_timeout"]

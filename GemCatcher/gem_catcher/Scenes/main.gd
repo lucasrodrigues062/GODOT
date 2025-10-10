@@ -7,8 +7,9 @@ const MARGIN: float = 70.0
 @onready var paddle: Paddle = $Paddle
 @onready var score_sound: AudioStreamPlayer2D = $ScoreSound
 @onready var background_music: AudioStreamPlayer = $BackgroundMusic
+@onready var score_label: Label = $ScoreLabel
 
-
+var _score: int = 0
 
 
 func spawn_gem() -> void:
@@ -36,7 +37,9 @@ func freeze() -> void:
 
 
 func _on_paddle_area_entered(area: Area2D) -> void:
-	print('entrou na area')
+	_score += 1
+	score_label.text = "%03d" % _score
+	
 	if score_sound.playing == false:
 		score_sound.position = area.position
 		score_sound.play()
