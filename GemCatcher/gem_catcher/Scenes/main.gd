@@ -1,4 +1,5 @@
 extends Node2D
+class_name MainScene
 
 const EXPLODE = preload("res://assets/explode.wav")
 const GEM = preload("res://Scenes/gem.tscn")
@@ -10,11 +11,17 @@ const MARGIN: float = 70.0
 @onready var score_label: Label = $ScoreLabel
 
 var _score: int = 0
-var _vp_r: Rect2
+static var _vp_r: Rect2
+
+static func get_vpr() -> Rect2:
+	return _vp_r
 
 func _ready() -> void:
-	_vp_r = get_viewport_rect()
+	update_viewport()
+	get_viewport().size_changed.connect(update_viewport)
 
+func update_viewport() -> void:
+	_vp_r = get_viewport_rect()
 
 func spawn_gem() -> void:
 	var new_gem: Gem = GEM.instantiate()
