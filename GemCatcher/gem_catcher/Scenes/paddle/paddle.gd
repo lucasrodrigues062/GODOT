@@ -3,10 +3,11 @@ extends Area2D
 class_name Paddle
 
 const SPEED: float = 400
+var _vp_r: Rect2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	_vp_r = get_viewport_rect()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,8 +17,8 @@ func _process(delta: float) -> void:
 
 	position.x = clampf(
 		position.x,
-		get_viewport_rect().position.x,
-		get_viewport_rect().end.x
+		_vp_r.position.x,
+		_vp_r.end.x
 	)
 
 

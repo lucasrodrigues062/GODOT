@@ -10,13 +10,17 @@ const MARGIN: float = 70.0
 @onready var score_label: Label = $ScoreLabel
 
 var _score: int = 0
+var _vp_r: Rect2
+
+func _ready() -> void:
+	_vp_r = get_viewport_rect()
 
 
 func spawn_gem() -> void:
 	var new_gem: Gem = GEM.instantiate()
 	var x_pos: float = randf_range(
-		get_viewport_rect().position.x + MARGIN,
-		get_viewport_rect().end.x - MARGIN
+		_vp_r.position.x + MARGIN,
+		_vp_r.end.x - MARGIN
 	)
 	new_gem.position = Vector2(x_pos, - MARGIN)
 	new_gem.gem_off_screen.connect(_on_gem_off_screen)
